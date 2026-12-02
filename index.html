@@ -611,20 +611,20 @@
               Na filosofia clássica, Aristóteles recorda que <em>“o todo é anterior à parte”</em>. Quando perdemos a visão de conjunto da realidade, as coisas particulares deixam de fazer sentido: a fé vira um conjunto de regras desconexas, a vida interior se reduz a emoções passageiras e a inteligência se perde na enxurrada de informações fragmentadas.
             </p>
             <p>
-              O <strong>Conforme o Todo</strong> é um espaço editorial dedicado a recolocar cada parte no seu devido lugar: compreender a alma humana, ordenar os hábitos pelo combate espiritual, conhecer com clareza a doutrina católica e viver conscientemente a liturgia e as práticas da Igreja.
-            </p>
-          </div>
-        </section>
-
-        <!-- Bloco 2: Espaço Editorial Aberto (sem biografia inventada) -->
+        <!-- Bloco 2: Espaço Editorial Aberto -->
         <section class="p-6 sm:p-9 rounded-2xl bg-parchment-100/70 dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800">
           <span class="text-xs font-semibold uppercase tracking-widest text-burgundy-700 dark:text-gold-500">Autoria &amp; Linha Editorial</span>
-          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-parchment-50 mt-1 mb-3">
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-parchment-50 mt-1 mb-4">
             Apresentação do Autor
           </h3>
-          <p class="font-reading italic text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed">
-            (Pensar num texto sobre isso para manter a estrutura do blog)
-          </p>
+          <div class="font-reading text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-[1.85] space-y-4">
+            <p>
+              Idealizador e editor do <strong>Conforme o Todo</strong>, dedica-se ao estudo e à divulgação acessível da Filosofia Clássica, da Teologia Tomista e da Tradição Católica, com especial atenção à interioridade de Santo Agostinho, à psicologia de Santo Tomás de Aquino e ao combate espiritual cotidiano.
+            </p>
+            <p>
+              Este projeto nasce da convicção de que a fé católica não é um conjunto de abstrações distantes da vida concreta, mas a luz que ordena a inteligência, educa a vontade e dá sentido integral a toda a existência humana.
+            </p>
+          </div>
 
           <div class="mt-6 pt-5 border-t border-parchment-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
             <span class="text-xs text-stone-500 dark:text-stone-400">Domínio oficial: <strong>conformeotodo.blog.com.br</strong></span>
@@ -917,10 +917,42 @@
     let searchQuery = '';
     let activeArticleId = null;
 
+    // Carrega atualizações automáticas publicadas pelo Google Drive (posts.json), se existirem
+    async function syncPublishedPostsFromDrive() {
+      try {
+        const response = await fetch(`./posts.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = await response.json();
+
+        if (data && data.tracks) {
+          Object.keys(data.tracks).forEach((trackKey) => {
+            if (TRACKS[trackKey] && data.tracks[trackKey].introBlocks && data.tracks[trackKey].introBlocks.length > 0) {
+              TRACKS[trackKey].introTitle = data.tracks[trackKey].introTitle || TRACKS[trackKey].introTitle;
+              TRACKS[trackKey].introIsPlaceholder = false;
+              TRACKS[trackKey].introBlocks = data.tracks[trackKey].introBlocks;
+            }
+          });
+        }
+
+        if (data && Array.isArray(data.articles) && data.articles.length > 0) {
+          ARTICLES.length = 0;
+          data.articles.forEach((art, idx) => {
+            ARTICLES.push({
+              ...art,
+              featured: idx === 0
+            });
+          });
+        }
+      } catch (err) {
+        console.info('Usando base local embutida até a primeira sincronização com o Drive.');
+      }
+    }
+
     // Inicialização
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       initTheme();
       renderDate();
+      await syncPublishedPostsFromDrive();
       updateTrackCounts();
       renderAllViews();
 
