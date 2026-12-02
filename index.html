@@ -1,296 +1,1395 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Conforme o Todo | Teologia e Filosofia Católica</title>
+  <title>Conforme o Todo — Filosofia, Teologia e Vida Espiritual</title>
+  <meta name="description" content="Blog editorial de Filosofia Clássica, Teologia Tomista e Vida Espiritual: Conforme o Todo (conformeotodo.blog.com.br)." />
+  
+  <!-- Fontes Google: Cormorant Garamond (Editorial Serif), Lora (Leitura) e Inter (Interface) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            reading: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            parchment: {
+              50: '#FAF8F5',
+              100: '#F4EFE6',
+              200: '#E8DEC8',
+              300: '#D5C4A1',
+              800: '#2A2622',
+              900: '#181512',
+              950: '#110F0D',
+            },
+            burgundy: {
+              600: '#7C2D36',
+              700: '#632128',
+              800: '#4A181E',
+            },
+            gold: {
+              500: '#B08D57',
+              600: '#96743E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #faf8f5;
-      --surface: #ffffff;
-      --text: #1f2328;
-      --muted: #57606a;
-      --accent: #7a2e2e;
-      --accent-soft: #f5ecec;
-      --border: #e5e0d8;
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
-    }
-    [data-theme="dark"] {
-      --bg: #121417;
-      --surface: #1b1f24;
-      --text: #e6edf3;
-      --muted: #9ba4b0;
-      --accent: #d48c70;
-      --accent-soft: #2a2120;
-      --border: #2d333b;
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Georgia', 'Times New Roman', serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
-      transition: background 0.25s, color 0.25s;
+      font-feature-settings: "kern" 1, "liga" 1;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-      padding: 1.5rem 1.25rem;
-      position: sticky;
-      top: 0;
-      z-index: 10;
+
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      font-weight: 700;
+      color: #7C2D36;
     }
-    .nav-wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+
+    .dark .drop-cap::first-letter {
+      color: #D5C4A1;
     }
-    .brand h1 {
-      font-size: 1.55rem;
-      letter-spacing: 0.03em;
-      color: var(--accent);
-    }
-    .brand p {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    input[type="search"] {
-      font-family: system-ui, -apple-system, sans-serif;
-      padding: 0.5rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.9rem;
-      width: 220px;
-    }
-    button.theme-btn {
-      font-family: system-ui, -apple-system, sans-serif;
-      padding: 0.5rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-    main {
-      max-width: 960px;
-      margin: 2rem auto;
-      padding: 0 1.25rem 4rem;
-    }
-    .trilhas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 2rem;
-    }
-    .trilha-btn {
-      font-family: system-ui, -apple-system, sans-serif;
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .trilha-btn.active, .trilha-btn:hover {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    article.card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.75rem;
-      box-shadow: var(--shadow);
-    }
-    .badge {
-      display: inline-block;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      margin-bottom: 0.75rem;
-    }
-    article.card h2 {
-      font-size: 1.4rem;
-      margin-bottom: 0.4rem;
-    }
-    .meta {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-    .excerpt p {
-      margin-bottom: 0.9rem;
-    }
-    blockquote {
-      border-left: 3px solid var(--accent);
-      padding-left: 1rem;
-      margin: 1rem 0;
+
+    .editorial-quote {
+      border-left: 3px solid #7C2D36;
+      background-color: rgba(244, 239, 230, 0.75);
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.75rem 0.75rem 0;
       font-style: italic;
-      color: var(--muted);
     }
-    .read-more {
-      font-family: system-ui, -apple-system, sans-serif;
-      margin-top: 0.75rem;
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.9rem;
+
+    .dark .editorial-quote {
+      border-left-color: #B08D57;
+      background-color: rgba(42, 38, 34, 0.65);
     }
-    .full-content { display: none; margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; }
-    .full-content p { margin-bottom: 1rem; }
-    footer {
-      text-align: center;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.85rem;
-      color: var(--muted);
-      padding: 2rem 1rem;
-      border-top: 1px solid var(--border);
+
+    /* Barra de rolagem discreta */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(176, 141, 87, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(176, 141, 87, 0.6);
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="nav-wrap">
-      <div class="brand">
-        <h1>Conforme o Todo</h1>
-        <p>Teologia, Filosofia Tomista e Vida Interior</p>
+<body class="bg-parchment-50 text-stone-800 dark:bg-parchment-950 dark:text-stone-200 font-sans transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- Barra Superior Editorial -->
+  <div class="border-b border-parchment-200 dark:border-stone-800 bg-parchment-100/70 dark:bg-parchment-900/80 text-xs text-stone-600 dark:text-stone-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="font-serif italic text-sm text-burgundy-700 dark:text-gold-500">Ad Maiorem Dei Gloriam</span>
+        <span class="hidden sm:inline text-stone-300 dark:text-stone-700">|</span>
+        <span class="hidden sm:inline tracking-wide uppercase text-[11px]">conformeotodo.blog.com.br</span>
       </div>
-      <div class="controls">
-        <input type="search" id="searchInput" placeholder="Buscar artigos..." />
-        <button class="theme-btn" id="themeToggle">Alternar tema</button>
+      <div class="flex items-center gap-4">
+        <span id="current-date" class="text-[11px] tracking-wider uppercase"></span>
       </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Principal -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-parchment-50/90 dark:bg-parchment-950/90 border-b border-parchment-200 dark:border-stone-800 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="py-5 sm:py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        
+        <!-- Identidade do Blog -->
+        <div class="flex items-start justify-between">
+          <a href="#" onclick="switchTab('inicio', event)" class="group block">
+            <div class="flex items-center gap-2.5">
+              <!-- Emblema SVG Minimalista (Cruz + Círculo da Totalidade) -->
+              <svg class="w-7 h-7 text-burgundy-700 dark:text-gold-500 shrink-0 transition-transform duration-500 group-hover:rotate-45" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="16" cy="16" r="13" />
+                <circle cx="16" cy="16" r="9" stroke-dasharray="2 2" />
+                <line x1="16" y1="3" x2="16" y2="29" />
+                <line x1="3" y1="16" x2="29" y2="16" />
+              </svg>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 dark:text-parchment-50">
+                Conforme o Todo
+              </h1>
+            </div>
+            <p class="mt-1 text-xs sm:text-sm text-stone-600 dark:text-stone-400 font-normal tracking-wide">
+              Teologia, Filosofia e Vida Interior
+            </p>
+          </a>
+
+          <!-- Botão Tema Mobile -->
+          <button
+            onclick="toggleTheme()"
+            aria-label="Alternar tema claro ou escuro"
+            class="md:hidden p-2.5 rounded-xl border border-parchment-200 dark:border-stone-800 bg-white/70 dark:bg-parchment-900 text-stone-700 dark:text-stone-300 hover:border-gold-500 transition"
+          >
+            <svg class="w-5 h-5 hidden dark:block text-gold-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg class="w-5 h-5 block dark:hidden text-stone-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Barra de Busca & Controles Desktop -->
+        <div class="flex items-center gap-3">
+          <div class="relative flex-1 sm:w-72">
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Buscar ensaios, conceitos, autores..."
+              class="w-full pl-9 pr-8 py-2 text-sm rounded-xl bg-white dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 text-stone-800 dark:text-stone-200 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-burgundy-600/30 dark:focus:ring-gold-500/40 focus:border-burgundy-600 dark:focus:border-gold-500 transition"
+            />
+            <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <button
+              id="clear-search"
+              onclick="clearSearch()"
+              title="Limpar busca"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 text-xs p-1"
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- Botão Tema Desktop -->
+          <button
+            onclick="toggleTheme()"
+            aria-label="Alternar tema claro ou escuro"
+            class="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-xl border border-parchment-200 dark:border-stone-800 bg-white dark:bg-parchment-900 text-xs font-medium text-stone-700 dark:text-stone-300 hover:border-gold-500 transition"
+          >
+            <svg class="w-4 h-4 hidden dark:block text-gold-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden text-stone-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+            <span class="dark:hidden">Modo Escuro</span>
+            <span class="hidden dark:inline">Modo Claro</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Principal de Navegação (Início | Trilhas | Cronograma | Sobre) -->
+      <nav aria-label="Navegação principal" class="flex items-center gap-2 sm:gap-3 overflow-x-auto pb-3 pt-1 no-scrollbar">
+        <button
+          data-tab="inicio"
+          onclick="switchTab('inicio')"
+          class="main-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition border"
+        >
+          Início
+        </button>
+        <button
+          data-tab="trilhas"
+          onclick="switchTab('trilhas')"
+          class="main-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition border"
+        >
+          Trilhas
+        </button>
+        <button
+          data-tab="cronograma"
+          onclick="switchTab('cronograma')"
+          class="main-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition border"
+        >
+          Cronograma
+        </button>
+        <button
+          data-tab="sobre"
+          onclick="switchTab('sobre')"
+          class="main-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition border"
+        >
+          Sobre
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <div class="trilhas" id="trilhaFilters">
-      <button class="trilha-btn active" data-trilha="todas">Todas as Trilhas</button>
-      <button class="trilha-btn" data-trilha="alma">Alma - Guia do Usuário</button>
-      <button class="trilha-btn" data-trilha="3v">3V - Vivência, Vícios e Virtudes</button>
-      <button class="trilha-btn" data-trilha="minimo">O Mínimo</button>
-      <button class="trilha-btn" data-trilha="pratica">Catolicismo na Prática</button>
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- =================================================================== -->
+    <!-- ABA 1: INÍCIO (Apresentação do Blog + Ensaios Recentes)             -->
+    <!-- =================================================================== -->
+    <div id="view-inicio" class="tab-view">
+      <!-- Bloco de Apresentação Breve do Blog -->
+      <section class="mb-10 p-6 sm:p-8 lg:p-10 rounded-2xl bg-parchment-100/80 dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800">
+        <div class="max-w-3xl">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-burgundy-700 dark:text-gold-500 mb-2">
+            Bem-vindo ao Conforme o Todo
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-stone-900 dark:text-parchment-50 leading-tight">
+            Olhar as partes da vida humana, da fé e da realidade à luz do Todo.
+          </h2>
+          <p class="mt-4 font-reading text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed">
+            O <strong>Conforme o Todo</strong> nasceu para combater a fragmentação do nosso tempo. Em ensaios diretos de 5 a 10 minutos de leitura, unimos a sabedoria da <strong>Filosofia Clássica</strong>, o rigor da <strong>Teologia Tomista</strong> e a profundidade da <strong>Espiritualidade Católica</strong> para responder às perguntas concretas da vida interior, da doutrina e da prática cristã.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              onclick="switchTab('trilhas')"
+              class="px-5 py-2.5 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 dark:bg-gold-600 dark:hover:bg-gold-500 text-white dark:text-stone-950 text-xs font-semibold uppercase tracking-wider transition shadow-sm"
+            >
+              Explorar as 4 Trilhas →
+            </button>
+            <button
+              onclick="switchTab('cronograma')"
+              class="px-5 py-2.5 rounded-xl bg-white dark:bg-stone-800/80 border border-parchment-300 dark:border-stone-700 text-stone-700 dark:text-stone-200 hover:border-burgundy-600 dark:hover:border-gold-500 text-xs font-semibold uppercase tracking-wider transition"
+            >
+              Ver Cronograma de Publicações
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cabeçalho da Lista de Artigos no Início -->
+      <div class="flex items-center justify-between border-b border-parchment-200 dark:border-stone-800 pb-3 mb-6">
+        <h2 id="home-feed-heading" class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-parchment-50">
+          Ensaios &amp; Leituras Recentes
+        </h2>
+        <span id="home-results-counter" class="text-xs text-stone-500 dark:text-stone-400"></span>
+      </div>
+
+      <!-- Artigo em Destaque -->
+      <section id="home-featured-container" class="mb-10"></section>
+
+      <!-- Grade de Artigos Recentes -->
+      <section id="home-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+
+      <!-- Estado Vazio de Busca no Início -->
+      <div id="home-empty-state" class="hidden py-16 text-center">
+        <p class="font-serif text-2xl text-stone-700 dark:text-stone-300">Nenhum ensaio encontrado para os termos buscados.</p>
+        <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">Tente buscar por outro conceito filosófico, teológico ou limpe a busca.</p>
+        <button
+          onclick="clearSearch()"
+          class="mt-5 px-5 py-2.5 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 dark:bg-gold-600 dark:hover:bg-gold-500 text-white dark:text-stone-950 text-xs font-semibold uppercase tracking-wider transition"
+        >
+          Limpar busca
+        </button>
+      </div>
     </div>
 
-    <div class="grid" id="postsGrid">
-      <article class="card" data-trilha="alma">
-        <span class="badge">Alma - Guia do Usuário</span>
-        <h2>Introdução: O Valor da Alma Imortal</h2>
-        <div class="meta">Leitura de 6 min · Trilha Alma · Publicado em Dezembro de 2026</div>
-        <div class="excerpt">
-          <blockquote>
-            "Pois que aproveitará ao homem ganhar o mundo inteiro, se vier a perder a sua alma? Ou que dará o homem em resgate da sua alma?" (Mateus 16, 26)
-          </blockquote>
-          <p>Essas palavras de Jesus não são apenas um conselho motivacional para nos animar a "fazer coisas boas", nem um simples alerta para descansarmos o corpo quando trabalhamos demais ou gastamos horas nas redes sociais.</p>
+    <!-- =================================================================== -->
+    <!-- ABA 2: TRILHAS (Painel das 4 Trilhas + Filtro de Artigos)           -->
+    <!-- =================================================================== -->
+    <div id="view-trilhas" class="tab-view hidden">
+      <section class="mb-12">
+        <div class="max-w-3xl mb-8">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-burgundy-700 dark:text-gold-500 mb-2">
+            Itinerário de Formação
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-stone-900 dark:text-parchment-50 leading-tight">
+            Ordenar a inteligência, educar a vontade e compreender o mistério.
+          </h2>
+          <p class="mt-3 text-stone-600 dark:text-stone-400 text-sm sm:text-base leading-relaxed">
+            O conteúdo do blog está organizado em quatro trilhas formativas complementares. Selecione uma trilha abaixo para filtrar seus ensaios.
+          </p>
         </div>
-        <div class="full-content">
-          <p>Na verdade, Cristo aponta para a realidade mais profunda e decisiva de quem somos: a nossa alma imortal, que fomos chamados a guardar, zelar e fazer crescer. Ela é tão preciosa aos olhos de Deus que, mesmo se ganhássemos o mundo inteiro, nada neste universo seria suficiente para pagar o seu valor.</p>
-          <p>Se você chegou até aqui, em <strong>"ALMA – GUIA DO USUÁRIO"</strong>, saiba que este espaço foi criado para ser um acervo sobre aquilo que realmente importa: um guia prático para compreender e governar a própria vida interior. Tudo isso à luz da Revelação cristã e da tradição católica — apoiando-nos especialmente na riqueza da interioridade de Santo Agostinho e no rigor da antropologia e psicologia de Santo Tomás de Aquino —, mas sempre em uma linguagem clara, acessível e direta.</p>
-          <p>Para facilitar sua jornada, cada artigo desta seção terá entre 5 e 10 minutos de leitura. Toda semana, publicaremos um novo texto explorando essa realidade espiritual que nos define e nos torna humanos, mas que hoje muitos já não sabem sequer definir — e, justamente por não a conhecerem, acabam perdendo-a em meio às distrações de um mundo que tenta nos roubar o essencial.</p>
-          <p>Aqui você vai descobrir o que a alma é (e o que ela não é), como funcionam suas faculdades, qual é o seu propósito eterno e como cuidar dela da maneira que Cristo nos pediu: <em>"Trabalhai, não pelo alimento que perece, mas pelo alimento que permanece para a vida eterna, o qual o Filho do Homem vos dará."</em> (João 6, 27)</p>
-        </div>
-        <button class="read-more" onclick="togglePost(this)">Ler artigo completo ↓</button>
-      </article>
 
-      <article class="card" data-trilha="3v">
-        <span class="badge">3V - Vivência, Vícios e Virtudes - Vim, Vi e Venci</span>
-        <h2>Em breve: Anatomia das Virtudes e Combate aos Vícios Capitais</h2>
-        <div class="meta">Trilha 3V · Em preparação</div>
-        <div class="excerpt">
-          <p>Como ordenar as paixões da alma, diagnosticar a raiz dos vícios capitais e cultivar hábitos sólidos segundo a ética das virtudes de Santo Tomás de Aquino.</p>
-        </div>
-      </article>
+        <!-- Grade das 4 Trilhas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          
+          <!-- Card Trilha 1: Alma -->
+          <button
+            onclick="selectTrack('alma')"
+            id="card-track-alma"
+            class="track-card text-left group p-5 rounded-2xl bg-white dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 hover:border-burgundy-600 dark:hover:border-gold-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-burgundy-700 dark:text-gold-500">Trilha I</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-burgundy-700/10 text-burgundy-700 dark:bg-gold-500/15 dark:text-gold-500 border border-burgundy-700/20 dark:border-gold-500/30">
+                  Segundas-feiras
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-stone-900 dark:text-parchment-50 group-hover:text-burgundy-700 dark:group-hover:text-gold-500 transition-colors">
+                Alma — Guia do Usuário
+              </h3>
+              <p class="mt-1 text-xs font-medium italic text-stone-500 dark:text-stone-400">
+                Anatomia interior, atenção e potências
+              </p>
+              <p class="mt-3 text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                Como funcionam a inteligência, a vontade, a memória e a atenção — e como governar a vida interior em meio à dispersão moderna.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-parchment-100 dark:border-stone-800 flex items-center justify-between text-xs font-medium text-burgundy-700 dark:text-gold-500">
+              <span class="track-count" data-count-track="alma">0 ensaios</span>
+              <span class="group-hover:translate-x-1 transition-transform">Explorar →</span>
+            </div>
+          </button>
 
-      <article class="card" data-trilha="minimo">
-        <span class="badge">O Mínimo - O Mínimo que você precisa saber para não ser Herege</span>
-        <h2>Em breve: Os Dogmas Fundamentais da Fé Católica</h2>
-        <div class="meta">Trilha O Mínimo · Em preparação</div>
-        <div class="excerpt">
-          <p>Clareza doutrinária sobre Santíssima Trindade, Encarnação, Graça e Sacramentos para evitar os erros teológicos mais comuns do nosso tempo.</p>
-        </div>
-      </article>
+          <!-- Card Trilha 2: 3V -->
+          <button
+            onclick="selectTrack('3v')"
+            id="card-track-3v"
+            class="track-card text-left group p-5 rounded-2xl bg-white dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 hover:border-burgundy-600 dark:hover:border-gold-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-burgundy-700 dark:text-gold-500">Trilha II</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-burgundy-700/10 text-burgundy-700 dark:bg-gold-500/15 dark:text-gold-500 border border-burgundy-700/20 dark:border-gold-500/30">
+                  Sextas-feiras
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-stone-900 dark:text-parchment-50 group-hover:text-burgundy-700 dark:group-hover:text-gold-500 transition-colors">
+                3V — Vivência, Vícios e Virtudes
+              </h3>
+              <p class="mt-1 text-xs font-medium italic text-stone-500 dark:text-stone-400">
+                “Vim, Vi e Venci”
+              </p>
+              <p class="mt-3 text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                O combate espiritual concreto: diagnóstico dos vícios capitais, edificação das virtudes cardeais e o exame diário da conduta.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-parchment-100 dark:border-stone-800 flex items-center justify-between text-xs font-medium text-burgundy-700 dark:text-gold-500">
+              <span class="track-count" data-count-track="3v">0 ensaios</span>
+              <span class="group-hover:translate-x-1 transition-transform">Explorar →</span>
+            </div>
+          </button>
 
-      <article class="card" data-trilha="pratica">
-        <span class="badge">Catolicismo na Prática - Por que fazemos aquilo que fazemos?</span>
-        <h2>Em breve: O Sentido dos Sinais, Gestos e Ritos na Liturgia</h2>
-        <div class="meta">Trilha Catolicismo na Prática · Edição Mensal</div>
-        <div class="excerpt">
-          <p>Uma publicação mensal explicando o significado histórico, bíblico e teológico das práticas, objetos sagrados e gestos da vida católica.</p>
+          <!-- Card Trilha 3: O Mínimo -->
+          <button
+            onclick="selectTrack('minimo')"
+            id="card-track-minimo"
+            class="track-card text-left group p-5 rounded-2xl bg-white dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 hover:border-burgundy-600 dark:hover:border-gold-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-burgundy-700 dark:text-gold-500">Trilha III</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-burgundy-700/10 text-burgundy-700 dark:bg-gold-500/15 dark:text-gold-500 border border-burgundy-700/20 dark:border-gold-500/30">
+                  Quinzenal
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-stone-900 dark:text-parchment-50 group-hover:text-burgundy-700 dark:group-hover:text-gold-500 transition-colors">
+                O Mínimo
+              </h3>
+              <p class="mt-1 text-xs font-medium italic text-stone-500 dark:text-stone-400">
+                O Mínimo que você precisa saber para não ser Herege
+              </p>
+              <p class="mt-3 text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                Clareza doutrinária sem juridiquês: Trindade, Encarnação, Graça, Sacramentos e os erros históricos que sempre retornam.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-parchment-100 dark:border-stone-800 flex items-center justify-between text-xs font-medium text-burgundy-700 dark:text-gold-500">
+              <span class="track-count" data-count-track="minimo">0 ensaios</span>
+              <span class="group-hover:translate-x-1 transition-transform">Explorar →</span>
+            </div>
+          </button>
+
+          <!-- Card Trilha 4: Catolicismo na Prática -->
+          <button
+            onclick="selectTrack('pratica')"
+            id="card-track-pratica"
+            class="track-card text-left group p-5 rounded-2xl bg-white dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 hover:border-burgundy-600 dark:hover:border-gold-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-burgundy-700 dark:text-gold-500">Trilha IV</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-burgundy-700/10 text-burgundy-700 dark:bg-gold-500/15 dark:text-gold-500 border border-burgundy-700/20 dark:border-gold-500/30">
+                  Mensal
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-stone-900 dark:text-parchment-50 group-hover:text-burgundy-700 dark:group-hover:text-gold-500 transition-colors">
+                Catolicismo na Prática
+              </h3>
+              <p class="mt-1 text-xs font-medium italic text-stone-500 dark:text-stone-400">
+                Por que fazemos aquilo que fazemos?
+              </p>
+              <p class="mt-3 text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                Guia mensal sobre o sentido profundo dos gestos litúrgicos, objetos sagrados, tempos do ano e tradições vividas na Igreja.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-parchment-100 dark:border-stone-800 flex items-center justify-between text-xs font-medium text-burgundy-700 dark:text-gold-500">
+              <span class="track-count" data-count-track="pratica">Em espera</span>
+              <span class="group-hover:translate-x-1 transition-transform">Ver trilha →</span>
+            </div>
+          </button>
+
         </div>
-      </article>
+      </section>
+
+      <!-- Banner de Filtro Ativo na aba Trilhas -->
+      <div id="active-track-banner" class="hidden mb-6 p-5 sm:p-6 rounded-2xl bg-parchment-100 dark:bg-parchment-900 border border-parchment-300 dark:border-stone-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span id="banner-badge" class="text-xs font-semibold uppercase tracking-widest text-burgundy-700 dark:text-gold-500">Trilha Selecionada</span>
+            <span id="banner-frequency" class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-gold-500/20 text-gold-600 dark:text-gold-500"></span>
+          </div>
+          <h3 id="banner-title" class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-parchment-50 mt-1"></h3>
+          <p id="banner-subtitle" class="text-sm italic text-stone-600 dark:text-stone-400 mt-0.5"></p>
+        </div>
+        <button
+          onclick="selectTrack('all')"
+          class="self-start sm:self-center px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-200 border border-parchment-200 dark:border-stone-700 hover:border-burgundy-600 dark:hover:border-gold-500 transition shrink-0"
+        >
+          ← Ver todas as trilhas
+        </button>
+      </div>
+
+      <!-- Bloco do Texto 00 (Introdução Oficial da Trilha Selecionada) -->
+      <section id="track-intro-container" class="hidden mb-10"></section>
+
+      <!-- Cabeçalho da Lista de Artigos da Trilha -->
+      <div class="flex items-center justify-between border-b border-parchment-200 dark:border-stone-800 pb-3 mb-6">
+        <h2 id="trilhas-feed-heading" class="font-serif text-2xl font-bold text-stone-900 dark:text-parchment-50">
+          Artigos Publicados
+        </h2>
+        <span id="trilhas-results-counter" class="text-xs text-stone-500 dark:text-stone-400"></span>
+      </div>
+
+      <!-- Grade de Artigos Filtrados (ordenados por numeração 01, 02...) -->
+      <section id="trilhas-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+
+      <!-- Estado em Espera da Trilha (quando ainda não há artigos publicados na pasta) -->
+      <div id="trilhas-waiting-state" class="hidden p-8 sm:p-10 rounded-2xl bg-white dark:bg-parchment-900 border border-dashed border-parchment-300 dark:border-stone-700 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-widest bg-gold-500/15 text-gold-600 dark:text-gold-500 mb-3">
+          Trilha em Espera
+        </span>
+        <h3 class="font-serif text-2xl font-bold text-stone-900 dark:text-parchment-50">
+          Artigos em preparação
+        </h3>
+        <p class="mt-2 font-reading italic text-sm sm:text-base text-stone-600 dark:text-stone-400 max-w-xl mx-auto">
+          (Pensar num texto sobre isso para manter a estrutura do blog)
+        </p>
+      </div>
     </div>
+
+    <!-- =================================================================== -->
+    <!-- ABA 3: CRONOGRAMA (Periodicidade e Resumo de Cada Categoria)        -->
+    <!-- =================================================================== -->
+    <div id="view-cronograma" class="tab-view hidden">
+      <div class="max-w-3xl mb-8">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-burgundy-700 dark:text-gold-500 mb-2">
+          Ritmo Editorial
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 dark:text-parchment-50 leading-tight">
+          Cronograma de Publicações por Trilha
+        </h2>
+        <p class="mt-3 text-stone-600 dark:text-stone-400 text-sm sm:text-base leading-relaxed">
+          Cada categoria possui uma cadência própria de publicação, pensada para permitir uma leitura meditada de 5 a 10 minutos sem atropelo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Cronograma 1: Alma -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold uppercase tracking-widest text-burgundy-700 dark:text-gold-500">Trilha I</span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-burgundy-700/10 text-burgundy-700 dark:bg-gold-500/15 dark:text-gold-500">
+                Toda Segunda-feira
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-stone-900 dark:text-parchment-50">
+              Alma — Guia do Usuário
+            </h3>
+            <p class="mt-3 text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              <strong>Resumo:</strong> Estudos semanais sobre a natureza espiritual da alma humana, suas potências (inteligência, vontade e memória) e o governo da vida interior à luz de Santo Agostinho e Santo Tomás de Aquino.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-parchment-100 dark:border-stone-800 flex items-center justify-between text-xs">
+            <span class="text-stone-500 dark:text-stone-400">Cadência: Semanal</span>
+            <button onclick="openTrackFromSchedule('alma')" class="font-semibold text-burgundy-700 dark:text-gold-500 hover:underline">
+              Acessar trilha →
+            </button>
+          </div>
+        </div>
+
+        <!-- Cronograma 2: 3V -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold uppercase tracking-widest text-burgundy-700 dark:text-gold-500">Trilha II</span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-burgundy-700/10 text-burgundy-700 dark:bg-gold-500/15 dark:text-gold-500">
+                Toda Sexta-feira
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-stone-900 dark:text-parchment-50">
+              3V — Vivência, Vícios e Virtudes
+            </h3>
+            <p class="mt-3 text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              <strong>Resumo:</strong> Sob o lema <em>“Vim, Vi e Venci”</em>, analisa o combate espiritual concreto: o diagnóstico dos vícios capitais, a estrutura das virtudes cardeais e a ordenação diária dos hábitos.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-parchment-100 dark:border-stone-800 flex items-center justify-between text-xs">
+            <span class="text-stone-500 dark:text-stone-400">Cadência: Semanal</span>
+            <button onclick="openTrackFromSchedule('3v')" class="font-semibold text-burgundy-700 dark:text-gold-500 hover:underline">
+              Acessar trilha →
+            </button>
+          </div>
+        </div>
+
+        <!-- Cronograma 3: O Mínimo -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold uppercase tracking-widest text-burgundy-700 dark:text-gold-500">Trilha III</span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-burgundy-700/10 text-burgundy-700 dark:bg-gold-500/15 dark:text-gold-500">
+                De 15 em 15 dias
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-stone-900 dark:text-parchment-50">
+              O Mínimo
+            </h3>
+            <p class="mt-3 text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              <strong>Resumo:</strong> <em>“O Mínimo que você precisa saber para não ser Herege”</em> — exposições claras e fiéis ao Magistério sobre os dogmas centrais da fé (Trindade, Encarnação, Graça e Sacramentos).
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-parchment-100 dark:border-stone-800 flex items-center justify-between text-xs">
+            <span class="text-stone-500 dark:text-stone-400">Cadência: Quinzenal</span>
+            <button onclick="openTrackFromSchedule('minimo')" class="font-semibold text-burgundy-700 dark:text-gold-500 hover:underline">
+              Acessar trilha →
+            </button>
+          </div>
+        </div>
+
+        <!-- Cronograma 4: Catolicismo na Prática -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold uppercase tracking-widest text-burgundy-700 dark:text-gold-500">Trilha IV</span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-burgundy-700/10 text-burgundy-700 dark:bg-gold-500/15 dark:text-gold-500">
+                Edição Mensal
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-stone-900 dark:text-parchment-50">
+              Catolicismo na Prática
+            </h3>
+            <p class="mt-3 text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              <strong>Resumo:</strong> <em>“Por que fazemos aquilo que fazemos?”</em> — um guia mensal explicando o sentido bíblico, histórico e teológico dos gestos litúrgicos, sinais e tradições da Igreja.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-parchment-100 dark:border-stone-800 flex items-center justify-between text-xs">
+            <span class="text-stone-500 dark:text-stone-400">Cadência: Mensal</span>
+            <button onclick="openTrackFromSchedule('pratica')" class="font-semibold text-burgundy-700 dark:text-gold-500 hover:underline">
+              Acessar trilha →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ABA 4: SOBRE (Proposta Editorial do Blog + Espaço do Autor)         -->
+    <!-- =================================================================== -->
+    <div id="view-sobre" class="tab-view hidden">
+      <div class="max-w-3xl space-y-8">
+        <!-- Bloco 1: Sobre o Blog -->
+        <section class="p-6 sm:p-9 rounded-2xl bg-white dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 shadow-sm">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-burgundy-700 dark:text-gold-500 mb-2">
+            Sobre o Projeto
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 dark:text-parchment-50 leading-tight mb-5">
+            Por que “Conforme o Todo”?
+          </h2>
+          <div class="font-reading text-base text-stone-700 dark:text-stone-300 leading-[1.85] space-y-4">
+            <p class="drop-cap">
+              Na filosofia clássica, Aristóteles recorda que <em>“o todo é anterior à parte”</em>. Quando perdemos a visão de conjunto da realidade, as coisas particulares deixam de fazer sentido: a fé vira um conjunto de regras desconexas, a vida interior se reduz a emoções passageiras e a inteligência se perde na enxurrada de informações fragmentadas.
+            </p>
+            <p>
+              O <strong>Conforme o Todo</strong> é um espaço editorial dedicado a recolocar cada parte no seu devido lugar: compreender a alma humana, ordenar os hábitos pelo combate espiritual, conhecer com clareza a doutrina católica e viver conscientemente a liturgia e as práticas da Igreja.
+            </p>
+          </div>
+        </section>
+
+        <!-- Bloco 2: Espaço Editorial Aberto -->
+        <section class="p-6 sm:p-9 rounded-2xl bg-parchment-100/70 dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800">
+          <span class="text-xs font-semibold uppercase tracking-widest text-burgundy-700 dark:text-gold-500">Autoria &amp; Linha Editorial</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-parchment-50 mt-1 mb-4">
+            Apresentação do Autor
+          </h3>
+          <div class="font-reading text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-[1.85] space-y-4">
+            <p>
+              Idealizador e editor do <strong>Conforme o Todo</strong>, dedica-se ao estudo e à divulgação acessível da Filosofia Clássica, da Teologia Tomista e da Tradição Católica, com especial atenção à interioridade de Santo Agostinho, à psicologia de Santo Tomás de Aquino e ao combate espiritual cotidiano.
+            </p>
+            <p>
+              Este projeto nasce da convicção de que a fé católica não é um conjunto de abstrações distantes da vida concreta, mas a luz que ordena a inteligência, educa a vontade e dá sentido integral a toda a existência humana.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-parchment-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-stone-500 dark:text-stone-400">Domínio oficial: <strong>conformeotodo.blog.com.br</strong></span>
+            <button
+              onclick="switchTab('inicio')"
+              class="px-4 py-2 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 dark:bg-gold-600 dark:hover:bg-gold-500 text-white dark:text-stone-950 text-xs font-semibold uppercase tracking-wider transition"
+            >
+              Ir para as leituras →
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
   </main>
 
-  <footer>
-    Conforme o Todo · Teologia e Filosofia Católica
+  <!-- Rodapé Editorial -->
+  <footer class="border-t border-parchment-200 dark:border-stone-800 bg-parchment-100/60 dark:bg-parchment-900/60 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="font-serif text-xl font-bold text-stone-900 dark:text-parchment-50">Conforme o Todo</div>
+        <p class="text-xs text-stone-600 dark:text-stone-400 mt-1 max-w-md leading-relaxed">
+          “O todo é anterior à parte.” — Aristóteles, <em>Política</em>, I, 1253a. Teologia, Filosofia e Vida Interior.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-4 text-xs text-stone-600 dark:text-stone-400">
+        <button onclick="switchTab('inicio')" class="hover:text-burgundy-700 dark:hover:text-gold-500 transition">Início</button>
+        <button onclick="switchTab('trilhas')" class="hover:text-burgundy-700 dark:hover:text-gold-500 transition">Trilhas</button>
+        <button onclick="switchTab('cronograma')" class="hover:text-burgundy-700 dark:hover:text-gold-500 transition">Cronograma</button>
+        <button onclick="switchTab('sobre')" class="hover:text-burgundy-700 dark:hover:text-gold-500 transition">Sobre</button>
+      </div>
+    </div>
   </footer>
 
+  <!-- Modal de Leitura Completa -->
+  <div
+    id="article-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-950/75 backdrop-blur-sm p-3 sm:p-6 md:p-10"
+  >
+    <div class="max-w-3xl mx-auto bg-parchment-50 dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 rounded-2xl shadow-2xl overflow-hidden my-4">
+      
+      <!-- Barra Superior do Modal -->
+      <div class="sticky top-0 z-10 flex items-center justify-between px-5 sm:px-8 py-4 bg-parchment-50/95 dark:bg-parchment-900/95 backdrop-blur border-b border-parchment-200 dark:border-stone-800">
+        <div class="flex items-center gap-2">
+          <span id="modal-track-badge" class="text-xs font-semibold uppercase tracking-wider text-burgundy-700 dark:text-gold-500"></span>
+          <span class="text-stone-300 dark:text-stone-700">•</span>
+          <span id="modal-read-time" class="text-xs text-stone-500 dark:text-stone-400"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            onclick="copyArticleLink()"
+            id="copy-btn"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium border border-parchment-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 hover:border-gold-500 transition"
+          >
+            Copiar link
+          </button>
+          <button
+            onclick="closeArticleModal()"
+            aria-label="Fechar leitura"
+            class="p-2 rounded-lg text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white hover:bg-parchment-200/50 dark:hover:bg-stone-800 transition"
+          >
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Corpo do Artigo -->
+      <article class="px-6 sm:px-12 py-8 sm:py-10">
+        <header class="mb-8 pb-6 border-b border-parchment-200 dark:border-stone-800">
+          <div id="modal-date" class="text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-3"></div>
+          <h1 id="modal-title" class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-stone-900 dark:text-parchment-50 leading-tight"></h1>
+          <p id="modal-subtitle" class="mt-3 font-serif italic text-lg sm:text-xl text-stone-600 dark:text-stone-300 leading-relaxed"></p>
+        </header>
+
+        <div id="modal-content" class="font-reading text-base sm:text-[1.08rem] text-stone-800 dark:text-stone-200 leading-[1.85] space-y-5"></div>
+
+        <!-- Rodapé do Artigo no Modal -->
+        <div class="mt-12 pt-6 border-t border-parchment-200 dark:border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="text-xs text-stone-500 dark:text-stone-400">
+            Publicado na trilha <strong id="modal-footer-track" class="text-stone-700 dark:text-stone-200"></strong>
+          </div>
+          <button
+            onclick="closeArticleModal()"
+            class="px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-burgundy-700 hover:bg-burgundy-800 dark:bg-gold-600 dark:hover:bg-gold-500 text-white dark:text-stone-950 transition self-start sm:self-auto"
+          >
+            Concluir leitura
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- Toast de Notificação Discreta (sem alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-stone-900 dark:bg-parchment-100 text-parchment-50 dark:text-stone-900 text-xs font-medium shadow-lg transition-opacity">
+    Link do ensaio copiado para a área de transferência.
+  </div>
+
+  <!-- Dados e Lógica da Aplicação -->
   <script>
-    const themeToggle = document.getElementById('themeToggle');
-    themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      document.documentElement.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    // Metadados das 4 Trilhas + Textos Introdutórios (Arquivos 00)
+    const TRACKS = {
+      alma: {
+        id: 'alma',
+        name: 'Alma — Guia do Usuário',
+        subtitle: 'Anatomia interior, atenção e ordenação das potências da alma',
+        badge: 'Trilha I • Alma',
+        frequency: 'Toda Segunda-feira',
+        introTitle: 'INTRODUÇÃO — ALMA – GUIA DO USUÁRIO',
+        introIsPlaceholder: false,
+        introBlocks: [
+          {
+            type: 'quote',
+            text: '“Pois que aproveitará ao homem ganhar o mundo inteiro, se vier a perder a sua alma? Ou que dará o homem em resgate da sua alma?”',
+            citation: 'Mateus 16, 26 (cf. Marcos 8, 36 e Lucas 9, 25)'
+          },
+          {
+            type: 'p',
+            text: 'Essas palavras de Jesus não são apenas um conselho motivacional para nos animar a "fazer coisas boas", nem um simples alerta para descansarmos o corpo quando trabalhamos demais ou gastamos horas nas redes sociais.'
+          },
+          {
+            type: 'p',
+            text: 'Na verdade, Cristo aponta para a realidade mais profunda e decisiva de quem somos: a nossa alma imortal, que fomos chamados a guardar, zelar e fazer crescer. Ela é tão preciosa aos olhos de Deus que, mesmo se ganhássemos o mundo inteiro, nada neste universo seria suficiente para pagar o seu valor.'
+          },
+          {
+            type: 'p',
+            text: 'Se você chegou até aqui, em <strong>"ALMA – GUIA DO USUÁRIO"</strong>, saiba que este espaço foi criado para ser um acervo sobre aquilo que realmente importa: um guia prático para compreender e governar a própria vida interior. Tudo isso à luz da Revelação cristã e da tradição católica — apoiando-nos especialmente na riqueza da interioridade de Santo Agostinho e no rigor da antropologia e psicologia de Santo Tomás de Aquino —, mas sempre em uma linguagem clara, acessível e direta.'
+          },
+          {
+            type: 'p',
+            text: 'Para facilitar sua jornada, cada artigo desta seção terá entre 5 e 10 minutos de leitura. Toda semana, publicaremos um novo texto explorando essa realidade espiritual que nos define e nos torna humanos, mas que hoje muitos já não sabem sequer definir — e, justamente por não a conhecerem, acabam perdendo-a em meio às distrações de um mundo que tenta nos roubar o essencial.'
+          },
+          {
+            type: 'p',
+            text: 'Aqui você vai descobrir o que a alma é (e o que ela não é), como funcionam suas faculdades, qual é o seu propósito eterno e como cuidar dela da maneira que Cristo nos pediu:'
+          },
+          {
+            type: 'quote',
+            text: '“Trabalhai, não pelo alimento que perece, mas pelo alimento que permanece para a vida eterna, o qual o Filho do Homem vos dará.”',
+            citation: 'João 6, 27'
+          }
+        ]
+      },
+      '3v': {
+        id: '3v',
+        name: '3V — Vivência, Vícios e Virtudes',
+        subtitle: 'Vim, Vi e Venci — O combate espiritual e a edificação do caráter',
+        badge: 'Trilha II • 3V',
+        frequency: 'Toda Sexta-feira',
+        introTitle: '00 - Introdução — 3V: Vivência, Vícios e Virtudes',
+        introIsPlaceholder: true,
+        introBlocks: [
+          {
+            type: 'p',
+            text: '(Pensar num texto introdutório sobre esta trilha para manter a estrutura do blog)'
+          }
+        ]
+      },
+      minimo: {
+        id: 'minimo',
+        name: 'O Mínimo',
+        subtitle: 'O Mínimo que você precisa saber para não ser Herege',
+        badge: 'Trilha III • O Mínimo',
+        frequency: 'De 15 em 15 dias',
+        introTitle: '00 - Introdução — O Mínimo',
+        introIsPlaceholder: true,
+        introBlocks: [
+          {
+            type: 'p',
+            text: '(Pensar num texto introdutório sobre esta trilha para manter a estrutura do blog)'
+          }
+        ]
+      },
+      pratica: {
+        id: 'pratica',
+        name: 'Catolicismo na Prática',
+        subtitle: 'Por que fazemos aquilo que fazemos?',
+        badge: 'Trilha IV • Catolicismo na Prática',
+        frequency: 'Edição Mensal',
+        introTitle: '00 - Introdução — Catolicismo na Prática',
+        introIsPlaceholder: true,
+        introBlocks: [
+          {
+            type: 'p',
+            text: '(Pensar num texto introdutório sobre esta trilha para manter a estrutura do blog)'
+          }
+        ]
+      }
+    };
+
+    // Base de Artigos Reais Publicados (apenas arquivos numerados 01, 02... existentes nas pastas)
+    const ARTICLES = [
+      {
+        number: 1,
+        id: '01-qualquer-semelhanca-nao-e-mera-coincidencia',
+        track: 'alma',
+        featured: true,
+        title: '01 - Qualquer semelhança não é mera coincidência',
+        subtitle: 'Como libertar a inteligência das imagens materiais para enxergar a verdadeira natureza espiritual da alma humana.',
+        date: 'Trilha Alma • Artigo 01',
+        readTime: '7 min de leitura',
+        tags: ['Alma', 'Santo Agostinho', 'Confissões', 'Materialismo'],
+        excerpt: 'Como é possível pensar na alma e, ao mesmo tempo, imaginar que ela seja apenas uma coisa extensa ocupando espaço dentro do corpo? A jornada de Santo Agostinho nas Confissões para vencer o materialismo e redescobrir quem realmente somos.',
+        blocks: [
+          {
+            type: 'quote',
+            text: '“Meu coração clamava violentamente contra todos os meus fantasmas [...] Eu não podia conceber nenhuma substância senão aquela que costumamos ver com estes olhos.”',
+            citation: 'Santo Agostinho, Confissões, VII, 1, 1'
+          },
+          {
+            type: 'p',
+            text: 'Como é possível pensar na alma e, ao mesmo tempo, imaginar que ela seja apenas uma coisa extensa ocupando espaço dentro do corpo? Se, quando penso na minha alma, imagino algo parecido com um "fantasminha" transparente e difuso, preso dentro de uma caixa de carne e ossos, onde exatamente ela estaria?'
+          },
+          {
+            type: 'p',
+            text: 'Na cabeça, junto ao cérebro? No centro do peito, onde sentimos as emoções mais fortes? Ou espalhada por cada membro, da ponta dos dedos até os pés?'
+          },
+          {
+            type: 'p',
+            text: 'Essa confusão não é nova. Muito antes de nós, um dos maiores gênios da humanidade enfrentou exatamente esse mesmo bloqueio mental.'
+          },
+          {
+            type: 'p',
+            text: 'No Livro VII de suas <em>Confissões</em>, Santo Agostinho narra com impressionante honestidade a dificuldade que teve para libertar sua própria mente do materialismo. Durante anos, influenciado pelas doutrinas dos maniqueus, Agostinho simplesmente não conseguia conceber qualquer realidade que não fosse corpórea — isto é, algo que tivesse comprimento, largura, peso ou que ocupasse lugar no espaço.'
+          },
+          {
+            type: 'p',
+            text: 'Para ele, naquela época, o que não ocupasse espaço simplesmente não existia.'
+          },
+          {
+            type: 'p',
+            text: 'Por causa dessa limitação da imaginação, Agostinho tentava imaginar Deus como um oceano infinito de luz permeando o universo, como uma grande esponja encharcada pelo cosmos. E, pela mesma razão, não conseguia enxergar a verdadeira natureza espiritual da própria alma humana.'
+          },
+          {
+            type: 'p',
+            text: 'Ele mesmo confessa o esforço doloroso de tentar pensar o espírito usando apenas as imagens dos sentidos:'
+          },
+          {
+            type: 'quote',
+            text: '“Meu espírito revolvia imagens corpóreas; e eu mesmo, sendo espírito, não podia ver-me como espírito, porque me via como corpo.”',
+            citation: 'Santo Agostinho, Confissões, Livro VII, 1, 2'
+          },
+          {
+            type: 'p',
+            text: 'Veja o peso dessa frase: <em>“eu mesmo, sendo espírito, não podia ver-me como espírito, porque me via como corpo.”</em>'
+          },
+          {
+            type: 'p',
+            text: 'Qualquer semelhança com o nosso tempo não é mera coincidência. Vivemos hoje em uma cultura profundamente marcada pelo materialismo prático e científico — uma cultura que nos treina desde a infância a acreditar que real é apenas aquilo que pode ser medido, pesado, fotografado ou detectado por um exame de ressonância magnética.'
+          },
+          {
+            type: 'p',
+            text: 'Quando tentamos falar de alma hoje, nossa imaginação — aquela que Santa Teresa chamava com razão de "a louca da casa" — imediatamente tenta desenhá-la como um corpo sutil, uma energia, um vapor ou um reflexo eletroquímico dos neurônios. E, como não encontramos um "fantasma" nas radiografias, concluímos apressadamente que a alma não existe — ou a reduzimos a uma simples metáfora poética para sentimentos e emoções.'
+          },
+          {
+            type: 'p',
+            text: 'Como explica Santo Tomás de Aquino na <em>Suma Teológica</em> (I, q. 75, a. 1–2; q. 84, a. 7), embora todo o nosso conhecimento comece pelos sentidos e precise se apoiar em imagens sensíveis, a inteligência humana tem a capacidade de ir além da imaginação material para alcançar realidades imateriais. Você não vê uma ideia matemática no microscópio, mas ninguém duvida que o teorema de Pitágoras seja real. Você não pesa um ato de justiça em uma balança, mas reconhece imediatamente a diferença entre um gesto justo e uma traição.'
+          },
+          {
+            type: 'p',
+            text: 'Da mesma forma, a alma não está "guardada dentro" do corpo como um líquido dentro de uma garrafa. Ela é a própria <strong>forma substancial</strong> do corpo: é ela que faz com que este conjunto de matéria seja um ser humano vivo, unificado, capaz de conhecer a verdade e amar o bem. Ela não ocupa espaço no corpo porque é ela quem torna o corpo um organismo humano vivo.'
+          },
+          {
+            type: 'p',
+            text: 'O primeiro passo para conhecer a própria alma — e aprender a governá-la — é exatamente aquele que Santo Agostinho precisou dar: educar a inteligência para ir além das imagens da fantasia e reconhecer que as realidades mais elevadas do universo não são feitas de matéria. No próximo artigo, daremos o passo seguinte: <em>A resposta que você já tem, mas nunca soube perguntar</em>.'
+          },
+          {
+            type: 'separator'
+          },
+          {
+            type: 'further',
+            title: 'Para ir além na leitura e na oração:',
+            text: 'Quer ler na íntegra o relato de Santo Agostinho sobre como ele superou essa visão materialista de Deus e da alma? Acesse o Livro VII das Confissões no Acervo Antigo:',
+            linkUrl: 'https://acervoantigo.com.br/agostinho-confissoes.html#livro-7',
+            linkText: 'Ler Confissões, Livro VII (1 e 10) — Acervo Antigo ↗',
+            note: 'Para acompanhar as leituras diárias, o exame de consciência e o cultivo da vida interior no seu dia a dia, conheça também o aplicativo Lírio Católico.'
+          }
+        ]
+      }
+    ];
+
+    // Estado da Aplicação
+    let currentTab = 'inicio';
+    let currentTrack = 'all';
+    let searchQuery = '';
+    let activeArticleId = null;
+
+    // Carrega atualizações automáticas publicadas pelo Google Drive (posts.json), se existirem
+    async function syncPublishedPostsFromDrive() {
+      try {
+        const response = await fetch(`./posts.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = await response.json();
+
+        if (data && data.tracks) {
+          Object.keys(data.tracks).forEach((trackKey) => {
+            if (TRACKS[trackKey] && data.tracks[trackKey].introBlocks && data.tracks[trackKey].introBlocks.length > 0) {
+              TRACKS[trackKey].introTitle = data.tracks[trackKey].introTitle || TRACKS[trackKey].introTitle;
+              TRACKS[trackKey].introIsPlaceholder = false;
+              TRACKS[trackKey].introBlocks = data.tracks[trackKey].introBlocks;
+            }
+          });
+        }
+
+        if (data && Array.isArray(data.articles) && data.articles.length > 0) {
+          ARTICLES.length = 0;
+          data.articles.forEach((art, idx) => {
+            ARTICLES.push({
+              ...art,
+              featured: idx === 0
+            });
+          });
+        }
+      } catch (err) {
+        console.info('Usando base local embutida até a primeira sincronização com o Drive.');
+      }
+    }
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', async () => {
+      initTheme();
+      renderDate();
+      await syncPublishedPostsFromDrive();
+      updateTrackCounts();
+      renderAllViews();
+
+      const searchInput = document.getElementById('search-input');
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        document.getElementById('clear-search').classList.toggle('hidden', searchQuery.length === 0);
+        if (searchQuery && currentTab !== 'inicio' && currentTab !== 'trilhas') {
+          switchTab('inicio');
+        } else {
+          renderAllViews();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activeArticleId) {
+          closeArticleModal();
+        }
+      });
+
+      document.getElementById('article-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'article-modal') {
+          closeArticleModal();
+        }
+      });
     });
 
-    const buttons = document.querySelectorAll('.trilha-btn');
-    const cards = document.querySelectorAll('article.card');
-    let activeTrilha = 'todas';
+    // Tema Claro / Escuro
+    function initTheme() {
+      const saved = localStorage.getItem('conforme_todo_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
 
-    function filterPosts() {
-      const term = document.getElementById('searchInput').value.toLowerCase();
-      cards.forEach(card => {
-        const matchTrilha = activeTrilha === 'todas' || card.dataset.trilha === activeTrilha;
-        const matchText = card.innerText.toLowerCase().includes(term);
-        card.style.display = (matchTrilha && matchText) ? 'block' : 'none';
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('conforme_todo_theme', isDark ? 'dark' : 'light');
+    }
+
+    // Data editorial formatada
+    function renderDate() {
+      const now = new Date();
+      const formatted = now.toLocaleDateString('pt-BR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('current-date').textContent = formatted;
+    }
+
+    // Alternar Abas Principais (Início | Trilhas | Cronograma | Sobre)
+    function switchTab(tabId, e) {
+      if (e) e.preventDefault();
+      currentTab = tabId;
+
+      document.querySelectorAll('.tab-view').forEach((el) => el.classList.add('hidden'));
+      const activeView = document.getElementById(`view-${tabId}`);
+      if (activeView) activeView.classList.remove('hidden');
+
+      updateTabButtons();
+      renderAllViews();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateTabButtons() {
+      document.querySelectorAll('.main-tab-btn').forEach((btn) => {
+        const isSelected = btn.dataset.tab === currentTab;
+        if (isSelected) {
+          btn.className = 'main-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition border bg-burgundy-700 text-white border-burgundy-700 dark:bg-gold-500 dark:text-stone-950 dark:border-gold-500 shadow-sm';
+        } else {
+          btn.className = 'main-tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition border bg-white/80 dark:bg-parchment-900 text-stone-700 dark:text-stone-300 border-parchment-200 dark:border-stone-800 hover:border-burgundy-600 dark:hover:border-gold-500';
+        }
       });
     }
 
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeTrilha = btn.dataset.trilha;
-        filterPosts();
+    // Contadores de artigos reais por trilha (excluindo os arquivos 00 introdutórios)
+    function updateTrackCounts() {
+      Object.keys(TRACKS).forEach((trackKey) => {
+        const count = ARTICLES.filter((a) => a.track === trackKey).length;
+        const el = document.querySelector(`[data-count-track="${trackKey}"]`);
+        if (el) {
+          el.textContent = count > 0
+            ? `${count} ${count === 1 ? 'ensaio publicado' : 'ensaios publicados'}`
+            : 'Em espera';
+        }
       });
-    });
+    }
 
-    document.getElementById('searchInput').addEventListener('input', filterPosts);
+    // Seleção de Trilha na aba Trilhas
+    function selectTrack(trackId) {
+      currentTrack = trackId;
+      renderTrilhasView();
 
-    function togglePost(btn) {
-      const full = btn.previousElementSibling;
-      const isOpen = full.style.display === 'block';
-      full.style.display = isOpen ? 'none' : 'block';
-      btn.textContent = isOpen ? 'Ler artigo completo ↓' : 'Recolher artigo ↑';
+      const target = trackId !== 'all'
+        ? document.getElementById('active-track-banner')
+        : document.getElementById('trilhas-feed-heading');
+      if (target && trackId !== 'all') {
+        const yOffset = -120;
+        const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    function openTrackFromSchedule(trackId) {
+      currentTrack = trackId;
+      switchTab('trilhas');
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      searchQuery = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      renderAllViews();
+    }
+
+    function matchesSearchQuery(article) {
+      if (!searchQuery) return true;
+      const textBlocks = article.blocks.map((b) => b.text || '').join(' ');
+      const haystack = [
+        article.title,
+        article.subtitle,
+        article.excerpt,
+        TRACKS[article.track].name,
+        ...article.tags,
+        textBlocks
+      ].join(' ').toLowerCase();
+      return haystack.includes(searchQuery);
+    }
+
+    function renderAllViews() {
+      updateTabButtons();
+      renderHomeView();
+      renderTrilhasView();
+    }
+
+    // Renderização da Aba Início
+    function renderHomeView() {
+      const heading = document.getElementById('home-feed-heading');
+      const counter = document.getElementById('home-results-counter');
+      const featuredContainer = document.getElementById('home-featured-container');
+      const grid = document.getElementById('home-articles-grid');
+      const emptyState = document.getElementById('home-empty-state');
+
+      const filtered = ARTICLES.filter(matchesSearchQuery);
+      heading.textContent = searchQuery ? 'Resultados da Busca' : 'Ensaios & Leituras Recentes';
+      counter.textContent = `${filtered.length} ${filtered.length === 1 ? 'ensaio encontrado' : 'ensaios encontrados'}`;
+
+      if (filtered.length === 0) {
+        featuredContainer.innerHTML = '';
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      let articlesForGrid = [...filtered];
+      if (!searchQuery) {
+        const featuredArticle = filtered.find((a) => a.featured) || filtered[0];
+        articlesForGrid = filtered.filter((a) => a.id !== featuredArticle.id);
+        featuredContainer.innerHTML = renderFeaturedCard(featuredArticle);
+      } else {
+        featuredContainer.innerHTML = '';
+      }
+
+      grid.innerHTML = articlesForGrid.map((article) => renderArticleCard(article)).join('');
+    }
+
+    function renderFeaturedCard(article) {
+      const trackInfo = TRACKS[article.track];
+      return `
+        <article
+          onclick="openArticleModal('${article.id}')"
+          class="cursor-pointer group rounded-2xl bg-white dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 hover:border-burgundy-600 dark:hover:border-gold-500 p-6 sm:p-8 lg:p-10 shadow-sm hover:shadow-lg transition-all"
+        >
+          <div class="flex flex-wrap items-center gap-2.5 text-xs mb-4">
+            <span class="px-2.5 py-1 rounded-full font-semibold uppercase tracking-wider bg-burgundy-700/10 text-burgundy-700 dark:bg-gold-500/15 dark:text-gold-500">
+              Ensaio Publicado
+            </span>
+            <span class="font-medium text-stone-600 dark:text-stone-300">${trackInfo.name}</span>
+            <span class="text-stone-300 dark:text-stone-700">•</span>
+            <span class="text-stone-500 dark:text-stone-400">${trackInfo.frequency}</span>
+            <span class="text-stone-300 dark:text-stone-700">•</span>
+            <span class="text-stone-500 dark:text-stone-400">${article.readTime}</span>
+          </div>
+
+          <h3 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 dark:text-parchment-50 group-hover:text-burgundy-700 dark:group-hover:text-gold-500 transition-colors leading-snug max-w-4xl">
+            ${article.title}
+          </h3>
+
+          <p class="mt-2 font-serif italic text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-3xl">
+            ${article.subtitle}
+          </p>
+
+          <p class="mt-4 text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed max-w-4xl">
+            ${article.excerpt}
+          </p>
+
+          <div class="mt-6 pt-5 border-t border-parchment-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-2">
+              ${article.tags.map(tag => `
+                <span class="text-[11px] px-2.5 py-1 rounded-lg bg-parchment-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+                  #${tag}
+                </span>
+              `).join('')}
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-burgundy-700 dark:text-gold-500 group-hover:translate-x-1 transition-transform">
+              Ler ensaio completo →
+            </span>
+          </div>
+        </article>
+      `;
+    }
+
+    // Renderização da Aba Trilhas (com Texto 00 introdutório no topo e artigos 01, 02... abaixo)
+    function renderTrilhasView() {
+      document.querySelectorAll('.track-card').forEach((card) => {
+        card.classList.remove('ring-2', 'ring-burgundy-600', 'dark:ring-gold-500');
+      });
+
+      if (currentTrack !== 'all') {
+        const activeCard = document.getElementById(`card-track-${currentTrack}`);
+        if (activeCard) {
+          activeCard.classList.add('ring-2', 'ring-burgundy-600', 'dark:ring-gold-500');
+        }
+      }
+
+      const banner = document.getElementById('active-track-banner');
+      const introContainer = document.getElementById('track-intro-container');
+      const heading = document.getElementById('trilhas-feed-heading');
+      const counter = document.getElementById('trilhas-results-counter');
+      const grid = document.getElementById('trilhas-articles-grid');
+      const waitingState = document.getElementById('trilhas-waiting-state');
+
+      if (currentTrack !== 'all' && TRACKS[currentTrack]) {
+        const t = TRACKS[currentTrack];
+        banner.classList.remove('hidden');
+        document.getElementById('banner-badge').textContent = t.badge;
+        document.getElementById('banner-frequency').textContent = t.frequency;
+        document.getElementById('banner-title').textContent = t.name;
+        document.getElementById('banner-subtitle').textContent = t.subtitle;
+
+        // Renderiza o Texto 00 (Introdução da Trilha) logo abaixo do cabeçalho da trilha
+        introContainer.classList.remove('hidden');
+        introContainer.innerHTML = renderTrackIntroBox(t);
+
+        heading.textContent = `Artigos da Trilha: ${t.name}`;
+      } else {
+        banner.classList.add('hidden');
+        introContainer.classList.add('hidden');
+        introContainer.innerHTML = '';
+        heading.textContent = 'Artigos Publicados nas Trilhas';
+      }
+
+      const filtered = ARTICLES
+        .filter((article) => {
+          const matchTrack = currentTrack === 'all' || article.track === currentTrack;
+          return matchTrack && matchesSearchQuery(article);
+        })
+        .sort((a, b) => (a.number || 0) - (b.number || 0));
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        waitingState.classList.remove('hidden');
+        counter.textContent = 'Em espera';
+      } else {
+        waitingState.classList.add('hidden');
+        counter.textContent = `${filtered.length} ${filtered.length === 1 ? 'artigo publicado' : 'artigos publicados'}`;
+        grid.innerHTML = filtered.map((article) => renderArticleCard(article)).join('');
+      }
+    }
+
+    // Renderiza o bloco editorial do arquivo 00 (Introdução da Trilha)
+    function renderTrackIntroBox(track) {
+      let firstParagraphUsed = false;
+      const bodyHtml = track.introBlocks
+        .map((block) => {
+          if (block.type === 'quote') {
+            return `
+              <blockquote class="editorial-quote my-5 text-stone-800 dark:text-stone-200">
+                <p>${block.text}</p>
+                ${block.citation ? `<footer class="mt-2 not-italic font-sans text-xs text-stone-500 dark:text-stone-400">— ${block.citation}</footer>` : ''}
+              </blockquote>
+            `;
+          }
+          if (track.introIsPlaceholder) {
+            return `<p class="italic text-stone-600 dark:text-stone-400">${block.text}</p>`;
+          }
+          const applyDropCap = !firstParagraphUsed;
+          if (applyDropCap) firstParagraphUsed = true;
+          return `<p class="${applyDropCap ? 'drop-cap' : ''}">${block.text}</p>`;
+        })
+        .join('');
+
+      return `
+        <article class="rounded-2xl bg-white dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 p-6 sm:p-8 lg:p-10 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2.5 text-xs mb-3">
+            <span class="px-2.5 py-1 rounded-full font-semibold uppercase tracking-wider bg-burgundy-700/10 text-burgundy-700 dark:bg-gold-500/15 dark:text-gold-500">
+              Apresentação da Trilha (00)
+            </span>
+            <span class="text-stone-500 dark:text-stone-400">${track.frequency}</span>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-parchment-50 mb-5 pb-4 border-b border-parchment-200 dark:border-stone-800">
+            ${track.introTitle}
+          </h3>
+          <div class="font-reading text-base sm:text-[1.05rem] text-stone-800 dark:text-stone-200 leading-[1.85] space-y-4">
+            ${bodyHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderArticleCard(article) {
+      const trackInfo = TRACKS[article.track];
+      return `
+        <article
+          onclick="openArticleModal('${article.id}')"
+          class="cursor-pointer group rounded-2xl bg-white dark:bg-parchment-900 border border-parchment-200 dark:border-stone-800 hover:border-burgundy-600 dark:hover:border-gold-500 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[11px] mb-3">
+              <span class="font-semibold uppercase tracking-wider text-burgundy-700 dark:text-gold-500 truncate">
+                ${trackInfo.name}
+              </span>
+              <span class="shrink-0 px-2 py-0.5 rounded bg-gold-500/15 text-gold-600 dark:text-gold-500 font-semibold">
+                ${trackInfo.frequency}
+              </span>
+            </div>
+
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-parchment-50 group-hover:text-burgundy-700 dark:group-hover:text-gold-500 transition-colors leading-snug">
+              ${article.title}
+            </h3>
+
+            <p class="mt-2 text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed line-clamp-3">
+              ${article.excerpt}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-parchment-100 dark:border-stone-800 flex items-center justify-between text-xs text-stone-500 dark:text-stone-400">
+            <span>${article.readTime}</span>
+            <span class="font-medium text-burgundy-700 dark:text-gold-500 group-hover:translate-x-1 transition-transform">
+              Ler →
+            </span>
+          </div>
+        </article>
+      `;
+    }
+
+    // Modal de Leitura com Drop-Cap e Blocos Editoriais
+    function openArticleModal(articleId) {
+      const article = ARTICLES.find((a) => a.id === articleId);
+      if (!article) return;
+
+      activeArticleId = article.id;
+      const trackInfo = TRACKS[article.track];
+
+      document.getElementById('modal-track-badge').textContent = trackInfo.name;
+      document.getElementById('modal-read-time').textContent = article.readTime;
+      document.getElementById('modal-date').textContent = article.date;
+      document.getElementById('modal-title').textContent = article.title;
+      document.getElementById('modal-subtitle').textContent = article.subtitle;
+      document.getElementById('modal-footer-track').textContent = trackInfo.name;
+
+      let firstParagraphUsed = false;
+      const contentEl = document.getElementById('modal-content');
+      contentEl.innerHTML = article.blocks
+        .map((block) => {
+          if (block.type === 'separator') {
+            return `<div class="my-8 text-center font-serif text-xl tracking-[0.4em] text-burgundy-700 dark:text-gold-500 select-none">— ✦ —</div>`;
+          }
+          if (block.type === 'quote') {
+            return `
+              <blockquote class="editorial-quote my-6 text-stone-800 dark:text-stone-200">
+                <p>${block.text}</p>
+                ${block.citation ? `<footer class="mt-2 not-italic font-sans text-xs text-stone-500 dark:text-stone-400">— ${block.citation}</footer>` : ''}
+              </blockquote>
+            `;
+          }
+          if (block.type === 'further') {
+            return `
+              <div class="mt-8 p-6 rounded-2xl bg-parchment-100 dark:bg-stone-800/70 border border-parchment-200 dark:border-stone-700 font-sans">
+                <h4 class="font-serif text-xl font-bold text-stone-900 dark:text-parchment-50 mb-2">${block.title}</h4>
+                <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed mb-3">${block.text}</p>
+                <p class="mb-4">
+                  <a href="${block.linkUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-burgundy-700 dark:text-gold-500 underline hover:opacity-80">
+                    ${block.linkText}
+                  </a>
+                </p>
+                <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">${block.note}</p>
+              </div>
+            `;
+          }
+          const applyDropCap = !firstParagraphUsed;
+          if (applyDropCap) firstParagraphUsed = true;
+          return `<p class="${applyDropCap ? 'drop-cap' : ''}">${block.text}</p>`;
+        })
+        .join('');
+
+      const modal = document.getElementById('article-modal');
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeArticleModal() {
+      activeArticleId = null;
+      document.getElementById('article-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function copyArticleLink() {
+      if (!activeArticleId) return;
+      const url = `https://conformeotodo.blog.com.br/ensaio/${activeArticleId}`;
+      
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
     }
   </script>
 </body>
